@@ -1,0 +1,52 @@
+export default function Home({ departments }) {
+  return (
+    <div style={{ padding: "20px", fontFamily: "Arial" }}>
+      <h1>KL University - Department Info (SSG)</h1>
+      <p>Data loaded at build time using getStaticProps()</p>
+
+      {departments.map((d, i) => (
+        <div
+          key={i}
+          style={{
+            background: "#f2f2f2",
+            padding: "15px",
+            marginTop: "15px",
+            borderRadius: "8px"
+          }}
+        >
+          <h2>{d.name}</h2>
+          <p><b>HOD:</b> {d.hod}</p>
+          <p><b>Email:</b> {d.email}</p>
+
+          <b>Faculty:</b>
+          <ul>
+            {d.faculty.map((f, j) => (
+              <li key={j}>{f}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export async function getStaticProps() {
+  const departments = [
+    {
+      name: "Computer Science Engineering",
+      hod: "Dr. A. Kumar",
+      faculty: ["Prof. Rao", "Prof. Mehta"],
+      email: "cse@kluniv.edu"
+    },
+    {
+      name: "Electronics & Communication",
+      hod: "Dr. L. Sharma",
+      faculty: ["Prof. Singh", "Dr. P. Rao"],
+      email: "ece@kluniv.edu"
+    }
+  ];
+
+  return {
+    props: { departments }
+  };
+}
